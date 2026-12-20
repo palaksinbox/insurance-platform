@@ -52,6 +52,7 @@ Invoice: `{id, policyId, installmentNo, amount, dueDate, status: "DUE"|"PAID", p
 |--------|------|------|---------|
 | POST | `/claims` | `{policyId, lossDate, description, claimedAmount}` | Claim (REPORTED), 201; 422 if not covered |
 | GET | `/claims` | | Claim[] (newest 100) |
+| GET | `/claims/awaiting-decision` | | Claim[] in REPORTED, highest risk score first (unscored last), max 100 |
 | GET | `/claims/{id}` | | Claim |
 | GET | `/policies/{policyId}/claims` | | Claim[] |
 | POST | `/claims/{id}/approve` | `{amount}` | Claim (APPROVED); 422 if over claimed/limit |

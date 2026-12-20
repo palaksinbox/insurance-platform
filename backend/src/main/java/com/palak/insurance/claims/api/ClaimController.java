@@ -87,6 +87,11 @@ public class ClaimController {
         return service.recent().stream().map(ClaimResponse::from).toList();
     }
 
+    @GetMapping("/claims/awaiting-decision")
+    public List<ClaimResponse> awaitingDecision() {
+        return service.awaitingDecision().stream().map(ClaimResponse::from).toList();
+    }
+
     @GetMapping("/claims/{id}")
     public ClaimResponse get(@PathVariable Long id) {
         return ClaimResponse.from(service.get(id));

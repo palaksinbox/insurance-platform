@@ -12,11 +12,10 @@ export function DashboardPage() {
   const dashboard = useAsync(() => reportsApi.dashboard(), [])
   const lossRatio = useAsync(() => reportsApi.lossRatio(6), [])
   const policies = useAsync(() => policiesApi.list(), [])
-  const claims = useAsync(() => claimsApi.list(), [])
+  const claims = useAsync(() => claimsApi.awaitingDecision(), [])
 
   const d = dashboard.data
-  const awaiting = (claims.data ?? []).filter((c) => c.status === 'REPORTED')
-    .sort((a, b) => (b.risk?.score ?? -1) - (a.risk?.score ?? -1)).slice(0, 5)
+  const awaiting = (claims.data ?? []).slice(0, 5)   // the server returns them riskiest first
 
   return (
     <>

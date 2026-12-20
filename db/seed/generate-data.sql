@@ -51,7 +51,7 @@ SELECT 0,
 WITH bounds AS (
     SELECT min(id) AS min_id, count(*) AS n FROM policy WHERE policy_number LIKE 'POL-1%'
 ), picks AS (
-    SELECT g, b.min_id + floor(random() * b.n)::bigint AS pid, random() AS r1, random() AS r2
+    SELECT g, b.min_id + floor(random() * b.n)::bigint AS pid, random() AS r1, random() AS r2, random() AS r3
       FROM generate_series(1, :claims) AS g CROSS JOIN bounds b
 )
 INSERT INTO claim (version, created_at, claim_number, policy_id, policy_number, loss_date, reported_on,
@@ -73,7 +73,8 @@ SELECT 0, now(),
  CROSS JOIN LATERAL (
        SELECT p.effective_date + floor(k.r1 * (l.last_day - p.effective_date + 1))::int AS loss_date) d
  CROSS JOIN LATERAL (
-       SELECT round((2000 + random() * 150000)::numeric, 2) AS claimed) c
+       -- skewed: most claims small, a few large (uses k.r3 so each row gets its own amount)
+       SELECT round((1000 + 110000 * power(k.r3, 2.5))::numeric, 2) AS claimed) c
  CROSS JOIN LATERAL (
        SELECT CASE WHEN k.r2 < 0.10 THEN 'REPORTED'
                    WHEN k.r2 < 0.15 THEN 'APPROVED'

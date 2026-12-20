@@ -2,11 +2,13 @@ package com.palak.insurance.claims.application;
 
 import com.palak.insurance.claims.domain.Claim;
 import com.palak.insurance.claims.domain.ClaimRiskAssessor;
+import com.palak.insurance.claims.domain.ClaimStatus;
 import com.palak.insurance.claims.infrastructure.ClaimRepository;
 import com.palak.insurance.policy.application.PolicyCoverage;
 import com.palak.insurance.policy.application.PolicyService;
 import com.palak.insurance.shared.error.NotFoundException;
 import com.palak.insurance.shared.money.Money;
+import org.springframework.data.domain.Limit;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -89,6 +91,12 @@ public class ClaimService {
     @Transactional(readOnly = true)
     public List<Claim> recent() {
         return claims.findTop100ByOrderByIdDesc();
+    }
+
+    /** The adjuster's work queue: claims waiting for a decision, riskiest first. */
+    @Transactional(readOnly = true)
+    public List<Claim> awaitingDecision() {
+        return claims.findQueue(ClaimStatus.REPORTED, Limit.of(100));
     }
 
     @Transactional(readOnly = true)

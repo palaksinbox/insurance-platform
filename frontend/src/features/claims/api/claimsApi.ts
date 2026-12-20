@@ -3,6 +3,7 @@ import type { Claim, ReportClaim } from '../types'
 
 export const claimsApi = {
   list: () => http.get<Claim[]>('/claims'),
+  awaitingDecision: () => http.get<Claim[]>('/claims/awaiting-decision'),
   get: (id: number) => http.get<Claim>(`/claims/${id}`),
   forPolicy: (policyId: number) => http.get<Claim[]>(`/policies/${policyId}/claims`),
   report: (body: ReportClaim) => http.post<Claim>('/claims', body),

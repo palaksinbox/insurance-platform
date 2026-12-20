@@ -95,6 +95,24 @@ class ClaimFlowIT extends PostgresIntegrationTest {
     }
 
     @Test
+    void decisionQueueIsSortedRiskiestFirst() {
+        Policy policy = issuedPolicy("Neha Iyer", PaymentPlan.ANNUAL, today.minusDays(200));
+        Claim low = claims.report(new ReportClaimCommand(policy.getId(), today.minusDays(1),
+                "Cracked mirror", Money.of(3_000)));
+        Claim high = claims.report(new ReportClaimCommand(policy.getId(), today.minusDays(45),
+                "Major collision", Money.of(250_000)));
+        claims.approve(claims.report(new ReportClaimCommand(policy.getId(), today.minusDays(2),
+                "Already decided", Money.of(1_000))).getId(), Money.of(1_000));
+
+        var queue = claims.awaitingDecision();
+
+        assertThat(queue).allMatch(c -> c.status() == ClaimStatus.REPORTED);
+        assertThat(queue).extracting(c -> c.riskAssessment().map(r -> r.score()).orElse(-1))
+                .isSortedAccordingTo(java.util.Comparator.reverseOrder());
+        assertThat(queue).extracting(Claim::getId).containsSubsequence(high.getId(), low.getId());
+    }
+
+    @Test
     void deniedClaimCannotBePaid() {
         Policy policy = issuedPolicy("Arjun Shah", PaymentPlan.ANNUAL, today.minusDays(30));
         Claim claim = claims.report(new ReportClaimCommand(policy.getId(), today.minusDays(1),
