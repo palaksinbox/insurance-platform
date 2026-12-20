@@ -3,7 +3,7 @@
 --
 --   docker compose exec -T db psql -U insurance -d insurance -f /db/benchmarks/loss-ratio-benchmark.sql > benchmark.txt
 --
--- Each query runs 3 times; use the "Execution Time" of the 3rd run (warm cache) in docs/metrics-report.md.
+-- Each query runs 3 times; use the "Execution Time" of the 3rd run (warm cache) in the README results table.
 -- Also note the plan line: "Seq Scan" before, "Index Only Scan" / "Index Scan" after.
 
 \echo ''
