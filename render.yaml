@@ -1,0 +1,19 @@
+# Render Blueprint: one free Docker web service. The database is hosted separately (Neon, free).
+# In Render: New > Blueprint > pick this repo. Fill the three secret values when asked.
+services:
+  - type: web
+    name: insurance-platform
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: DB_URL          # jdbc:postgresql://<neon-host>/neondb?sslmode=require  (direct host, not -pooler)
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_POOL_SIZE
+        value: "5"

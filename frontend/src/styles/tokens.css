@@ -1,0 +1,39 @@
+/* Design tokens: the one place colours, type and spacing are defined. */
+:root {
+  /* palette */
+  --navy: #001d39;
+  --blue: #0a4174;
+  --steel: #49769f;
+  --teal: #4e8ea2;
+  --teal-light: #6ea2b3;
+  --sky: #7bbde8;
+  --pale: #bdd8e9;
+
+  /* surfaces and text */
+  --ground: #f3f7fa;
+  --surface: #ffffff;
+  --surface-muted: #f6f9fb;
+  --border: #dce6ee;
+  --border-soft: #eaf0f4;
+  --ink: #001d39;
+  --ink-2: #3a4150;
+  --muted: #5b6271;
+
+  /* states */
+  --ok-bg: #e1eef1;
+  --ok-ink: #1f5566;
+  --info-bg: #e3eef8;
+  --info-ink: #0a4174;
+  --warn-bg: #fdf2dd;
+  --warn-ink: #8a5a00;
+  --danger-bg: #fbeaea;
+  --danger-ink: #a12a2a;
+  --danger-bar: #c9553f;
+  --neutral-bg: #eaf0f4;
+  --neutral-ink: #3a4150;
+
+  /* shape and type */
+  --radius: 8px;
+  --radius-lg: 12px;
+  --font: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
